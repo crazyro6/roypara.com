@@ -46,7 +46,7 @@ export const ui = {
     es: "Roy sonriendo en un puerto de montaña, con una chaqueta gris y las montañas detrás",
     en: "Roy smiling at a mountain pass, wearing a grey fleece jacket with the mountains behind him",
   },
-  downloadCv: { es: "Descargar CV", en: "CV (Spanish)" },
+  downloadCv: { es: "Descargar CV", en: "Download CV" },
 
   projectsTitle: { es: "Proyectos", en: "Projects" },
   projectsIntro: {
