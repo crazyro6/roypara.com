@@ -47,10 +47,12 @@ export const profile = {
   // Teléfono en la sección de contacto; null lo oculta.
   phone: "+34 611 146 257" as string | null,
   // PDF de la carpeta public/. Cada uno solo aparece en el botón si su
-  // archivo existe; el Europass enlazado es el del idioma de la página.
+  // archivo existe; se enlaza el del idioma de la página.
   cv: {
-    // CV normal, en español.
-    standard: "/cv-roy-para.pdf",
+    standard: {
+      es: "/cv-roy-para.pdf",
+      en: "/cv-roy-para-en.pdf",
+    } satisfies T,
     europass: {
       es: "/cv-roy-para-europass-es.pdf",
       en: "/cv-roy-para-europass-en.pdf",

@@ -14,7 +14,7 @@ const { t, tr } = useT(lang);
 
 // Cada CV solo aparece si su PDF existe en public/.
 const inPublic = (file: string) => existsSync(join(process.cwd(), "public", file));
-const cv = inPublic(profile.cv.standard) ? profile.cv.standard : null;
+const cv = inPublic(tr(profile.cv.standard)) ? tr(profile.cv.standard) : null;
 const europass = inPublic(tr(profile.cv.europass)) ? tr(profile.cv.europass) : null;
 ---
 
