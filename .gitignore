@@ -35,3 +35,6 @@ social/
 
 # configuración local del servidor de pruebas
 .claude/
+
+# grafo de Understand Anything (local)
+.ua/
