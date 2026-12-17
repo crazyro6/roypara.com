@@ -3,6 +3,7 @@
 //   /api/aircraft.json  los aviones que capta mi antena, con el formato de tar1090
 //   /api/receiver.json  dónde está la antena, pero solo de forma aproximada
 //   /api/estelas        sus últimos 10 minutos, para que la página no empiece vacía
+//   /api/hexdb/...      matrícula, ruta y aeropuertos de HexDB, que no deja leerse desde el navegador (sin CORS)
 //
 // Los datos salen de la Raspberry Pi por un túnel de Cloudflare que solo
 // deja pasar aircraft.json (nunca receiver.json, que trae la posición
@@ -86,6 +87,26 @@ async function aircraft(env: Env, ctx: Ctx) {
   return reply(publicFeed(raw));
 }
 
+// HexDB dejó de mandar Access-Control-Allow-Origin: el navegador recibe la
+// respuesta pero no puede leerla. Se pide desde aquí, solo las rutas que usa la
+// web, y se cachea un día en el borde (un 404 o un fallo, una hora).
+const HEXDB = /^\/api\/hexdb\/(aircraft|route\/iata|route\/icao|airport\/icao)\/([0-9a-z]{2,10})$/i;
+async function hexdb(path: string) {
+  try {
+    const res = await fetch(`https://hexdb.io/api/v1/${path}`, { signal: AbortSignal.timeout(5000) });
+    const ttl = res.ok ? 86400 : 3600;
+    return new Response(res.ok ? await res.text() : JSON.stringify({ error: "not found" }), {
+      status: res.ok ? 200 : 404,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": `public, s-maxage=${ttl}` },
+    });
+  } catch {
+    return new Response(JSON.stringify({ error: "offline" }), {
+      status: 503,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, s-maxage=60" },
+    });
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: Ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
@@ -97,6 +118,11 @@ export default {
     if (pathname === "/api/receiver.json") return fresh(reply({ lat: radar.center[0], lon: radar.center[1], refresh: TTL * 1000 }));
     if (pathname === "/api/estelas") {
       return cached(request, ctx, async () => reply({ tracks: trails(await readHistory(), Date.now() / 1000) }));
+    }
+    const hex = HEXDB.exec(pathname);
+    if (hex) {
+      const path = `${hex[1]}/${hex[2].toUpperCase()}`; // sin la query y en mayúsculas: una sola entrada de caché por avión o vuelo
+      return cached(new Request(new URL(`/api/hexdb/${path}`, request.url)), ctx, () => hexdb(path));
     }
     return reply({ error: "not found" }, 404);
   },

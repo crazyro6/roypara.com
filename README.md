@@ -26,6 +26,7 @@ antena ADS-B → Raspberry Pi (readsb + tar1090) → Cloudflare Tunnel + Access 
   - `/api/aircraft.json`: los aviones ahora mismo, con el mismo formato y los mismos nombres que el `aircraft.json` de la Pi. Solo se quitan los campos que delatan dónde está la antena (`r_dst`, `r_dir`, `rr_lat`, `rr_lon`); es una lista cerrada, así que un campo nuevo de tar1090 no sale hasta añadirlo en `worker/live.ts`. Se cachea 5 s, así que la Pi recibe como mucho una petición cada 5 s por centro de datos.
   - `/api/receiver.json`: la posición de la antena, pero solo aproximada (`src/data/radar.ts`).
   - `/api/estelas`: los últimos 10 minutos de recorrido, para que el radar no empiece vacío.
+  - `/api/hexdb/...`: intermediario de [HexDB](https://hexdb.io) (avión, ruta y aeropuerto) con caché de un día, porque HexDB no manda cabeceras CORS y el navegador no puede leerlo directamente.
 - **En el navegador** hay un único sondeo compartido (`src/lib/live.ts`) del que se alimentan el radar de la portada, el mini radar y el panel de «Ahora». Cada avión se convierte a kilómetros alrededor del centro aproximado y, entre dos lecturas, se mueve por su rumbo y velocidad.
 - **Si la antena no responde**, el radar queda vacío con un aviso. No hay grabación de respaldo.
 - **Fichas:** foto de [Planespotters](https://www.planespotters.net); aerolínea y ruta de [HexDB](https://hexdb.io); matrícula y modelo, de la Pi si tiene la base de datos de aviones y, si no, de HexDB. Las costas son de [Natural Earth](https://www.naturalearthdata.com) (dominio público).
