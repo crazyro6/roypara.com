@@ -17,7 +17,7 @@ export const routeOf = (flight: string) => {
   if (!routes.has(flight)) {
     routes.set(
       flight,
-      json(`https://hexdb.io/api/v1/route/iata/${encodeURIComponent(flight)}`).then((r) =>
+      json(`/api/hexdb/route/iata/${encodeURIComponent(flight)}`).then((r) =>
         typeof r?.route === "string" ? r.route.replace("-", " → ") : null,
       ),
     );
@@ -32,7 +32,7 @@ export const lookup = ({ hex, flight, r, t, desc, ownOp }: Pick<Plane, "hex" | "
     infos.set(
       hex,
       Promise.all([
-        json(`https://hexdb.io/api/v1/aircraft/${hex.toUpperCase()}`),
+        json(`/api/hexdb/aircraft/${hex.toUpperCase()}`),
         flight ? routeOf(flight) : null,
         json(`https://api.planespotters.net/pub/photos/hex/${hex}`),
       ]).then(([ac, route, photos]) => {
