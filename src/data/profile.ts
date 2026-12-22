@@ -75,7 +75,8 @@ export type Project = {
   description: T;
   stack: string[];
   repo?: string;
-  demo?: string;
+  // Un texto, o uno por idioma si la web del proyecto está traducida.
+  demo?: string | T;
   // Foto o captura: guárdala en src/assets/ e impórtala arriba,
   // p. ej. `import radar from "@/assets/radar.jpg"` → `image: radar`.
   image?: ImageMetadata;
@@ -87,19 +88,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    name: "Rocket League Live Dashboard",
+    name: "RL Match Pulse",
     year: "2026",
     description: {
-      es: "Panel en tiempo real que lee la Stats API local del juego: marcador, rangos y MMR de cada jugador, historial de la sesión y un feed de eventos. Se instala como PWA y arranca sola con Windows.",
-      en: "Real-time dashboard fed by the game's local Stats API: live scoreboard, every player's rank and MMR, session history and an event feed. Installs as a PWA and starts with Windows.",
+      es: "App de Windows para tener la partida de Rocket League en la otra pantalla. Lee la Stats API local del juego: marcador, rangos y MMR de cada jugador, historial de sesiones y un feed de eventos.",
+      en: "Windows app that puts your Rocket League match on the other screen. It reads the game's local Stats API: live scoreboard, every player's rank and MMR, session history and an event feed.",
     },
-    stack: ["React", "Vite", "Node.js", "PWA"],
+    stack: ["React", "Vite", "Tauri", "Rust"],
     image: rocketLeague,
     imageAlt: {
       es: "El panel durante una partida 3v3: marcador, los seis jugadores con su rango y MMR, estadísticas de la sesión y eventos de la partida",
       en: "The dashboard during a 3v3 match: scoreboard, all six players with rank and MMR, session stats and the match event feed",
     },
     repo: "https://github.com/crazyro6/Rocket-League-Live-Dashboard",
+    demo: { es: "/pulse/", en: "/en/pulse/" }, // repo rl-pulse-landing-page, con su propio Worker
   },
   {
     name: "Radar ADS-B",

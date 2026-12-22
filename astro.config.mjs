@@ -35,6 +35,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      // La landing de RL Match Pulse vive en otro repo, pero en este dominio.
+      customPages: ["https://roypara.com/pulse/", "https://roypara.com/en/pulse/"],
       i18n: { defaultLocale: "es", locales: { es: "es-ES", en: "en" } },
     }),
   ],

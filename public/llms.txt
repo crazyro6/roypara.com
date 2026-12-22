@@ -19,7 +19,7 @@
 
 ## Projects
 
-- [Rocket League Live Dashboard](https://github.com/crazyro6/Rocket-League-Live-Dashboard): real-time dashboard for Rocket League's local Stats API (React, Vite, Node.js, PWA).
+- [RL Match Pulse](https://roypara.com/en/pulse/) ([code](https://github.com/crazyro6/Rocket-League-Live-Dashboard)): Windows app that shows a live Rocket League match on a second screen, from the game's local Stats API (React, Vite, Tauri, Rust).
 - [ADS-B radar](https://roypara.com/radar/) ([code](https://github.com/crazyro6/Fronted-Feeder-FR24)): live 3D map (React, MapLibre, deck.gl) of what a home-built ADS-B receiver picks up (Raspberry Pi + RTL-SDR, readsb + tar1090), enriched with HexDB and Planespotters. Interface in Spanish.
 
 ## Elsewhere
