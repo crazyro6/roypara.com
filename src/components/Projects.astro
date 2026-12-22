@@ -25,7 +25,8 @@ const { t, tr } = useT(lang);
   <ul class="grid" role="list">
     {
       projects.map((p) => {
-        const main = p.demo ?? p.repo;
+        const demo = typeof p.demo === "object" ? tr(p.demo) : p.demo;
+        const main = demo ?? p.repo;
         return (
           <li class="card project">
             {p.image ? (
@@ -88,10 +89,10 @@ const { t, tr } = useT(lang);
                       </span>
                     </a>
                   )}
-                  {p.demo && (
+                  {demo && (
                     <a
                       class="link"
-                      href={p.demo}
+                      href={demo}
                       target="_blank"
                       rel="noopener"
                     >
