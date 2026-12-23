@@ -3,6 +3,7 @@
 //   /api/aircraft.json  los aviones que capta mi antena, con el formato de tar1090
 //   /api/receiver.json  dónde está la antena, pero solo de forma aproximada
 //   /api/estelas        sus últimos 10 minutos, para que la página no empiece vacía
+//   /api/rank           rangos de Rocket League para RL Match Pulse, desde el servidor de la Pi
 //   /api/hexdb/...      matrícula, ruta y aeropuertos de HexDB, que no deja leerse desde el navegador (sin CORS)
 //
 // Los datos salen de la Raspberry Pi por un túnel de Cloudflare que solo
@@ -68,15 +69,34 @@ async function cached(request: Request, ctx: Ctx, make: () => Promise<Response>)
   return fresh(res);
 }
 
+function fromPi(env: Env, path: string, timeout: number, headers: Record<string, string> = {}) {
+  // La clave solo viaja a mi túnel, nunca a un origen de pruebas.
+  const key = !env.RADAR_ORIGIN && env.ACCESS_ID && env.ACCESS_SECRET;
+  return fetch((env.RADAR_ORIGIN ?? ORIGIN) + path, {
+    redirect: "manual", // sin clave válida, Access manda a su página de entrada
+    signal: AbortSignal.timeout(timeout),
+    headers: key ? { ...headers, "cf-access-client-id": env.ACCESS_ID!, "cf-access-client-secret": env.ACCESS_SECRET! } : headers,
+  });
+}
+
+// El servidor valida, cachea y limita por IP (carpeta server/ de Rocket-League-Live-Dashboard).
+// Aquí solo se le pasa la consulta: el resto de rutas de la Pi no se alcanzan.
+async function rank(request: Request, env: Env) {
+  try {
+    const ip = request.headers.get("cf-connecting-ip") ?? "";
+    const res = await fromPi(env, "/rank" + new URL(request.url).search, 34000, { "x-client-ip": ip });
+    // Cualquier otra cosa es del túnel o de Access, no del servidor.
+    if ([200, 400, 404, 429, 502].includes(res.status) && res.headers.get("content-type")?.startsWith("application/json")) return fresh(res);
+  } catch {
+    // caído o demasiado lento
+  }
+  return fresh(reply({ error: "offline" }, 503));
+}
+
 async function aircraft(env: Env, ctx: Ctx) {
   let raw: unknown;
   try {
-    // La clave solo viaja a mi túnel, nunca a un origen de pruebas.
-    const key = !env.RADAR_ORIGIN && env.ACCESS_ID && env.ACCESS_SECRET;
-    const res = await fetch((env.RADAR_ORIGIN ?? ORIGIN) + PATH, {
-      signal: AbortSignal.timeout(4000),
-      headers: key ? { "cf-access-client-id": env.ACCESS_ID!, "cf-access-client-secret": env.ACCESS_SECRET! } : {},
-    });
+    const res = await fromPi(env, PATH, 4000);
     if (!res.ok) throw new Error(String(res.status));
     raw = await res.json();
   } catch {
@@ -119,6 +139,7 @@ export default {
     if (pathname === "/api/estelas") {
       return cached(request, ctx, async () => reply({ tracks: trails(await readHistory(), Date.now() / 1000) }));
     }
+    if (pathname === "/api/rank") return rank(request, env);
     const hex = HEXDB.exec(pathname);
     if (hex) {
       const path = `${hex[1]}/${hex[2].toUpperCase()}`; // sin la query y en mayúsculas: una sola entrada de caché por avión o vuelo
