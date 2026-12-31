@@ -9,50 +9,50 @@
 <meta property="og:title" content="Bitoxide, a native client for Bitwarden accounts">
 <meta property="og:description" content="A fast, native desktop client for Bitwarden and Vaultwarden accounts on Windows, Linux and macOS. Written in Rust, open source and unofficial.">
 <meta property="og:url" content="https://roypara.com/bitoxide/">
-<meta property="og:image" content="https://roypara.com/bitoxide/captura-claro.png">
+<meta property="og:image" content="https://roypara.com/bitoxide/screenshot-light.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://roypara.com/bitoxide/">
-<link rel="icon" type="image/svg+xml" href="icono.svg">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="alternate" hreflang="es" href="es.html">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="salto" href="#main">Skip to content</a>
-<header class="portada franja">
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero band">
 <nav>
-<a class="logo" href="#main"><img src="nombre.svg" width="1010" height="256" alt="Bitoxide"></a>
+<a class="logo" href="#main"><img src="wordmark.svg" width="1010" height="256" alt="Bitoxide"></a>
 <a href="#features">Features</a>
 <a href="#security">Security</a>
 <a href="#download">Download</a>
 <a href="https://github.com/crazyro6/bitoxide">GitHub</a>
 <a lang="es" href="es.html">Español</a>
 </nav>
-<div class="hueco">
+<div class="hero-grid">
 <div>
 <h1>Your Bitwarden vault in a small native window</h1>
 <p>Bitoxide opens your existing account on Windows, Linux and macOS. It is written in Rust, without Electron or a web view, and it works with the official browser extension.</p>
-<div class="botones"><a class="boton" href="#download">Download</a><a class="boton hilo" href="https://github.com/crazyro6/bitoxide">See the code</a></div>
-<p class="nota">Unofficial and in an early version. No outside security review has been done yet.</p>
+<div class="buttons"><a class="button" href="#download">Download</a><a class="button outline" href="https://github.com/crazyro6/bitoxide">See the code</a></div>
+<p class="note">Unofficial and in an early version. No outside security review has been done yet.</p>
 </div>
-<div class="escena">
-<svg class="gigante" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8a4d"/><stop offset="1" stop-color="#e0480f"/></linearGradient><linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a3f78"/><stop offset="1" stop-color="#3d2958"/></linearGradient></defs><path fill="url(#u)" d="M64 16H92V236H50V64L22 80V40z"/><path fill="url(#a)" d="M101 166A71 71 0 1 1 243 166A71 71 0 1 1 101 166zM143 166A29 29 0 1 0 201 166A29 29 0 1 0 143 166z"/></svg>
-<picture class="ventana" style="display:block"><source srcset="captura-oscuro.png" media="(prefers-color-scheme:dark)"><img src="captura-claro.png" width="1180" height="760" alt="The vault in Bitoxide: list of items on the left, the details of a login on the right"></picture>
+<div class="scene">
+<svg class="giant" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff8a4d"/><stop offset="1" stop-color="#e0480f"/></linearGradient><linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a3f78"/><stop offset="1" stop-color="#3d2958"/></linearGradient></defs><path fill="url(#u)" d="M64 16H92V236H50V64L22 80V40z"/><path fill="url(#a)" d="M101 166A71 71 0 1 1 243 166A71 71 0 1 1 101 166zM143 166A29 29 0 1 0 201 166A29 29 0 1 0 143 166z"/></svg>
+<picture class="window" style="display:block"><source srcset="screenshot-dark.png" media="(prefers-color-scheme:dark)"><img src="screenshot-light.png" width="1180" height="760" alt="The vault in Bitoxide: list of items on the left, the details of a login on the right"></picture>
 </div>
 </div>
 </header>
 <main id="main">
-<section class="medidas franja">
+<section class="numbers band">
 <h2>A thirteenth of the disk space, and open in about half a second</h2>
-<div class="par">
-<div><h3>Space on disk</h3><div class="barra"><div><span>Bitoxide</span><b>50 MB</b></div><i style="--n:7.6%"></i></div><div class="barra otra"><div><span>Official app</span><b>659 MB</b></div><i style="--n:100%"></i></div></div>
-<div><h3>Time to open</h3><div class="barra"><div><span>Bitoxide</span><b>0.14 to 0.56 s</b></div><i style="--n:21.5%"></i></div><div class="barra otra"><div><span>Official app</span><b>1.3 to 2.6 s</b></div><i style="--n:100%"></i></div></div>
+<div class="pair">
+<div><h3>Space on disk</h3><div class="bar"><div><span>Bitoxide</span><b>50 MB</b></div><i style="--n:7.6%"></i></div><div class="bar other"><div><span>Official app</span><b>659 MB</b></div><i style="--n:100%"></i></div></div>
+<div><h3>Time to open</h3><div class="bar"><div><span>Bitoxide</span><b>0.14 to 0.56 s</b></div><i style="--n:21.5%"></i></div><div class="bar other"><div><span>Official app</span><b>1.3 to 2.6 s</b></div><i style="--n:100%"></i></div></div>
 </div>
 <p>Measured on one Windows 11 PC. Opening times are against version 2026.5.0 of the official app, and the two were timed in different ways, so take them as a rough guide.</p>
 </section>
-<section id="features" class="franja">
+<section id="features" class="band">
 <h2>Everything you use in the desktop app</h2>
-<p class="entrada">Same account, same menus, same shortcuts. If you ask it to, it takes the place of the official app, and one button puts everything back.</p>
-<ul class="lista">
+<p class="intro">Same account, same menus, same shortcuts. If you ask it to, it takes the place of the official app, and one button puts everything back.</p>
+<ul class="features">
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="16" rx="2.5"/><circle cx="12" cy="11.5" r="4"/><path d="M12 7.5v2M12 13.5v2M8 11.5h2M14 11.5h2M6.5 19.5v2M17.5 19.5v2"/></svg><h3>The whole vault</h3><p>Logins, cards, identities, notes, SSH keys and documents, with folders, attachments, TOTP codes and shared organizations.</p></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="10.500" width="15" height="10.500" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3M12 14.500v2.500"/></svg><h3>Unlocks your browser</h3><p>The official extension opens with Windows Hello, Touch ID or your Linux system password, through Bitoxide.</p></li>
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M6.5 9l3 3-3 3M12 15h5"/></svg><h3>SSH agent</h3><p>Keep your SSH keys in the vault and sign with them. It asks you before every use.</p></li>
@@ -61,9 +61,9 @@
 <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v13M3.500 13.500L7 17l3.500-3.500M17 20V7M13.500 10.500L17 7l3.500 3.500"/></svg><h3>Bring your passwords</h3><p>Import from Chrome, Firefox, Safari, 1Password, LastPass, KeePass, Dashlane and more. Export whenever you want.</p></li>
 </ul>
 </section>
-<section id="security" class="seguridad franja">
-<div class="par">
-<div><h2>What happens to your passwords</h2><div class="falta"><h3>Still missing: an outside review</h3><p>Until someone independent has checked the code, keep the official app or the web vault at hand, and an encrypted backup.</p></div></div>
+<section id="security" class="security band">
+<div class="pair">
+<div><h2>What happens to your passwords</h2><div class="missing"><h3>Still missing: an outside review</h3><p>Until someone independent has checked the code, keep the official app or the web vault at hand, and an encrypted backup.</p></div></div>
 <dl>
 <div><dt>No home-made cryptography</dt><dd>All vault encryption goes through Bitwarden's own open source SDK, pinned to an exact version.</dd></div>
 <div><dt>Encrypted on your disk</dt><dd>The vault stays encrypted, and the files are also locked with a key kept by your system. Signing out deletes them.</dd></div>
@@ -73,18 +73,18 @@
 </dl>
 </div>
 </section>
-<section id="download" class="franja">
+<section id="download" class="band">
 <h2>Download Bitoxide</h2>
-<ul class="sistemas">
+<ul class="systems">
 <li><div><h3>Windows</h3><p><span>Windows 11, 64-bit</span></p></div><ul><li><code>bitoxide-setup.exe</code><span>Installs for your user only</span></li><li><code>bitoxide-portable.zip</code><span>Runs from any folder</span></li></ul><p>The program is not signed with a paid certificate, so Windows may show a warning the first time.</p></li>
 <li><div><h3>Linux</h3><p><span>Ubuntu 22.04, Debian 12, Fedora 36 or later</span></p></div><ul><li><code>.deb</code><span>For Debian, Ubuntu and Mint</span></li><li><code>.AppImage</code><span>For the rest, nothing to install</span></li></ul><p>Autotype into other programs is not available, as in the official app.</p></li>
 <li><div><h3>macOS</h3><p><span>macOS 11 or later, Apple and Intel chips</span></p></div><ul><li><code>bitoxide-macos.zip</code><span>Unzip and move to Applications</span></li></ul><p>Experimental: it opens and passes its tests, but nobody has signed in to an account with it on a Mac yet. macOS blocks it the first time, because Apple has not signed it.</p></li>
 </ul>
-<div class="tras"><a class="boton" href="https://github.com/crazyro6/bitoxide/releases/latest">Go to downloads</a><p>Every release lists the SHA-256 of its files, so you can check what you downloaded.</p></div>
+<div class="after"><a class="button" href="https://github.com/crazyro6/bitoxide/releases/latest">Go to downloads</a><p>Every release lists the SHA-256 of its files, so you can check what you downloaded.</p></div>
 </section>
-<section class="pasos franja">
+<section class="steps band">
 <h2>The first time on bitwarden.com</h2>
-<p class="entrada">bitwarden.com does not accept email and password from Bitoxide yet, so you sign in once with your personal API key. Self-hosted servers and Vaultwarden take your email and password directly.</p>
+<p class="intro">bitwarden.com does not accept email and password from Bitoxide yet, so you sign in once with your personal API key. Self-hosted servers and Vaultwarden take your email and password directly.</p>
 <ol>
 <li><h3>Get your key</h3><p>In the <a href="https://vault.bitwarden.com">web vault</a>, go to Settings, Security, Keys, View API key.</p></li>
 <li><h3>Type it in Bitoxide</h3><p>Choose “Log in with API key” and enter the key and your master password.</p></li>
@@ -92,8 +92,8 @@
 </ol>
 </section>
 </main>
-<footer class="franja"><div class="par">
-<div><img src="nombre.svg" width="1010" height="256" alt="Bitoxide"><p>Bitoxide is an independent project. It is not made, endorsed or supported by Bitwarden Inc., and Bitwarden is a trademark of its owner. Free software under the GPL-3.0 licence.</p></div>
+<footer class="band"><div class="pair">
+<div><img src="wordmark.svg" width="1010" height="256" alt="Bitoxide"><p>Bitoxide is an independent project. It is not made, endorsed or supported by Bitwarden Inc., and Bitwarden is a trademark of its owner. Free software under the GPL-3.0 licence.</p></div>
 <ul>
 <li><a href="https://github.com/crazyro6/bitoxide">Source code</a></li>
 <li><a href="https://github.com/crazyro6/bitoxide#known-limits">Known limits</a></li>
