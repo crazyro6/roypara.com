@@ -91,9 +91,11 @@ footer ul{display:grid;gap:2px}footer li a{display:inline-flex;min-height:44px;a
   .seguridad .par,.sistemas{grid-template-columns:minmax(0,1fr)}
   .sistemas>li+li{border-left:0;border-top:1px solid var(--borde)}
 }
+@media(max-width:700px){
+  nav{column-gap:20px}nav .logo{flex-basis:calc(100% - 100px)}nav a:not(.logo):not([lang]){order:2}
+}
 @media(max-width:600px){
   body{font-size:16px}.portada p{font-size:17px}
-  nav{column-gap:20px}nav .logo{flex-basis:calc(100% - 100px)}nav a:not(.logo):not([lang]){order:2}
   .ventana{width:190%}
   .lista,.pasos ol,.medidas .par{grid-template-columns:minmax(0,1fr)}
 }
